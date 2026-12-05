@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-08",
+  "updated": "2026-12-05",
   "games": [
     {
       "name": "Aion 2",
@@ -353,6 +353,16 @@
       "key_count": 14,
       "profile_version": "1.0.0",
       "updated": "2026-10-07"
+    },
+    {
+      "name": "Tainted Grail: The Fall of Avalon",
+      "file": "games/tainted-grail-the-fall-of-avalon.json",
+      "engine": "Unity",
+      "engine_version": "HDRP",
+      "platforms": ["Steam"],
+      "key_count": 12,
+      "profile_version": "1.0.0",
+      "updated": "2026-12-05"
     },
     {
       "name": "The Ascent",

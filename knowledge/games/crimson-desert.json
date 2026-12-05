@@ -111,20 +111,6 @@
       "notes": "Provides smooth motion multipliers on RTX 40-series GPUs."
     }
   ],
-  "notes": [
-    "Pearl Abyss proprietary BlackSpace Engine title.",
-    "Installed path analysed: D:\\Games\\Other\\Crimson Desert."
-  ],
-  "sources": [
-    {
-      "url": "file:///D:/Games/Other/Crimson%20Desert",
-      "type": "official",
-      "label": "Crimson Desert Installation Directory Scan"
-    },
-    {
-      "url": "file:///C:/Users/Chris/AppData/Local/Pearl%20Abyss/CD/save/user_engine_option_save.xml",
-      "type": "official",
-      "label": "Local Engine Option Save XML Analysis"
-    }
-  ]
+  "notes": ["Pearl Abyss proprietary BlackSpace Engine title."],
+  "sources": []
 }

@@ -1,0 +1,222 @@
+{
+  "game": "Tainted Grail: The Fall of Avalon",
+  "engine": "Unity",
+  "engine_version": "HDRP",
+  "profile_version": "1.0.0",
+  "updated": "2026-12-05",
+  "platforms": [
+    {
+      "store": "Steam",
+      "config_files": [
+        {
+          "path": "%USERPROFILE%\\AppData\\LocalLow\\Questline\\Fall of Avalon\\<SteamAccountID>\\Saved\\PlayerPrefs.data",
+          "format": "json"
+        },
+        {
+          "path": "%USERPROFILE%\\AppData\\LocalLow\\Questline\\Fall of Avalon\\<SteamAccountID>\\Unsynchronized\\PlayerPrefs.data",
+          "format": "json"
+        },
+        {
+          "path": "%STEAM_LIBRARY%\\common\\Tainted Grail The Fall of Avalon\\Fall of Avalon_Data\\boot.config",
+          "format": "txt"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "DOF",
+      "file": "Unsynchronized/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Depth of field post-processing blur.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      },
+      "notes": "Disabling removes focus-plane eye strain and improves peripheral clarity, especially on 32:9 ultrawide displays."
+    },
+    {
+      "key": "Fog",
+      "file": "Unsynchronized/PlayerPrefs.data",
+      "section": "ints",
+      "effect": "Volumetric/atmospheric fog quality level (0 = Low, 1 = High).",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "0",
+        "quality": "1"
+      },
+      "notes": "Pair with Fog_low=true and Fog_high=false in bools. Dropping Fog to Low yields substantial FPS gains with minimal visual loss."
+    },
+    {
+      "key": "MotionBlur",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Camera and object motion blur.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      },
+      "notes": "Recommended Off in all goals for visual clarity and motion comfort."
+    },
+    {
+      "key": "ChromaticAberration",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Peripheral colour fringing post-process effect.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      }
+    },
+    {
+      "key": "Vignette",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Screen-edge darkening vignette.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      }
+    },
+    {
+      "key": "Accessibility_HeadBobbing_Allowed",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "First-person camera oscillation during movement.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      },
+      "notes": "Disabling reduces vestibular motion sickness and eye fatigue."
+    },
+    {
+      "key": "Setting_ShowHealthVignette",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Low-health red screen-edge vignette overlay.",
+      "recommendations": {
+        "performance": "false",
+        "balanced": "false",
+        "quality": "false"
+      }
+    },
+    {
+      "key": "Setting_CompactWidescreenUI",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Native compact widescreen HUD layout that centres UI elements inward on ultrawide displays.",
+      "recommendations": {
+        "performance": "true",
+        "balanced": "true",
+        "quality": "true"
+      },
+      "notes": "Preferred over third-party frame-hooking mods for 21:9/32:9 HUD centring."
+    },
+    {
+      "key": "Accessibility_MenuUIScale",
+      "file": "Saved/PlayerPrefs.data",
+      "section": "floats",
+      "effect": "HUD and menu UI scale percentage (default 100.0).",
+      "recommendations": {
+        "performance": "90.0",
+        "balanced": "90.0",
+        "quality": "100.0"
+      },
+      "notes": "Lowering to 90.0 prevents bottom notification text clipping on 32:9 (5120x1440) displays."
+    },
+    {
+      "key": "Settings_HorizontalFOV",
+      "file": "Unsynchronized/PlayerPrefs.data",
+      "section": "floats",
+      "effect": "Horizontal field of view in degrees.",
+      "recommendations": {
+        "performance": "95.0",
+        "balanced": "95.0",
+        "quality": "100.0"
+      },
+      "notes": "90-100 degrees avoids tunnel vision and peripheral distortion for motion comfort."
+    },
+    {
+      "key": "UpScalingType_DLSS",
+      "file": "Unsynchronized/PlayerPrefs.data",
+      "section": "bools",
+      "effect": "Enables NVIDIA DLSS Super Resolution upscaling.",
+      "recommendations": {
+        "performance": "true",
+        "balanced": "true",
+        "quality": "true"
+      },
+      "notes": "Recommended on NVIDIA RTX GPUs, especially at 5120x1440. Pair with UpScalingType=2 in ints."
+    },
+    {
+      "key": "Screenmanager Fullscreen mode_h3630240806",
+      "file": "registry",
+      "effect": "Unity display mode stored in HKCU\\Software\\Questline\\Fall of Avalon (0=exclusive fullscreen, 1=borderless window, 3=windowed).",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "1",
+        "quality": "0"
+      }
+    }
+  ],
+  "manual_only_settings": [
+    {
+      "setting": "Vegetation",
+      "location": "Options → Graphics → Vegetation",
+      "recommendation": "Medium or High (avoid Ultra at 5120×1440)",
+      "reason": "Dense foliage has high GPU cost at super-ultrawide resolutions; integer enum values in PlayerPrefs.data should be set via the in-game menu."
+    },
+    {
+      "setting": "VFX Quality",
+      "location": "Options → Graphics → VFX Quality",
+      "recommendation": "Medium",
+      "reason": "Reduces particle overdraw and frame drops during spell and melee combat."
+    },
+    {
+      "setting": "Upscaling Quality (DLSS)",
+      "location": "Options → Graphics → Upscaling Quality",
+      "recommendation": "Quality",
+      "reason": "Delivers 60+ FPS at 5120×1440 while preserving sharp edges."
+    },
+    {
+      "setting": "Frame Rate Limit",
+      "location": "Options → Graphics → Refresh Rate / NVIDIA App / RTSS",
+      "recommendation": "120 FPS (or match monitor refresh rate instead of Unlimited)",
+      "reason": "Prevents unnecessary GPU heat and uneven frame pacing."
+    },
+    {
+      "setting": "DirectX 12 Launch Option",
+      "location": "Steam → Properties → General → Launch Options",
+      "recommendation": "-force-d3d12",
+      "reason": "Reduces CPU draw-call bottlenecks and traversal stutter in Unity HDRP."
+    },
+    {
+      "setting": "21:9 / 16:9 HUD Aspect Lock (Optional)",
+      "location": "BepInEx/config/ks.tgfoa.ultrawide-fixes.cfg (TargetAspect = 2.333333)",
+      "recommendation": "Use native Setting_CompactWidescreenUI first; add Ultrawide Fixes only if strict 21:9 HUD framing or title-screen bar removal is required.",
+      "reason": "The game does not expose a native 16:9/21:9 aspect lock key in PlayerPrefs.data."
+    }
+  ],
+  "notes": [
+    "Settings are split across two JSON files under %USERPROFILE%\\AppData\\LocalLow\\Questline\\Fall of Avalon\\<SteamAccountID>\\: Saved\\PlayerPrefs.data (accessibility, HUD, camera, audio) and Unsynchronized\\PlayerPrefs.data (graphics quality, upscaling, FOV, refresh rate).",
+    "When modifying individual keys in Unsynchronized\\PlayerPrefs.data, update GraphicsPreset_Ultra=false and GraphicsPreset_Custom=true so the game recognises the custom configuration.",
+    "The Steam Demo build installs to 'Tainted Grail The Fall of Avalon Demo' while sharing the same AppData\\LocalLow\\Questline\\Fall of Avalon\\ user data directory."
+  ],
+  "sources": [
+    {
+      "url": "https://www.pcgamingwiki.com/wiki/Tainted_Grail:_The_Fall_of_Avalon",
+      "type": "wiki",
+      "label": "PCGamingWiki — Tainted Grail: The Fall of Avalon"
+    },
+    {
+      "url": "https://www.nexusmods.com/taintedgrailthefallofavalon",
+      "type": "community",
+      "label": "Nexus Mods — Tainted Grail: The Fall of Avalon (Ultrawide Fixes)"
+    }
+  ]
+}

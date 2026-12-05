@@ -1102,11 +1102,11 @@ On 32:9 Super Ultrawide monitors (e.g. 5120×1440), playing World of Warcraft wi
 
 **Engine:** Blizzard WoW Engine (Modified WotLK 3.3.5a Client for Project Ascension)
 
-| Platform             | Config Path                                                                 | Format |
-| -------------------- | --------------------------------------------------------------------------- | ------ |
-| Battle.net (Retail)  | `%PROGRAMFILES(X86)%\World of Warcraft\_retail_\WTF\Config.wtf`             | WTF    |
-| Battle.net (Classic) | `%PROGRAMFILES(X86)%\World of Warcraft\_classic_\WTF\Config.wtf`            | WTF    |
-| Project Ascension    | `D:\Games\Other\Ascension\Launcher\resources\ascension-live\WTF\Config.wtf` | WTF    |
+| Platform             | Config Path                                                      | Format |
+| -------------------- | ---------------------------------------------------------------- | ------ |
+| Battle.net (Retail)  | `%PROGRAMFILES(X86)%\World of Warcraft\_retail_\WTF\Config.wtf`  | WTF    |
+| Battle.net (Classic) | `%PROGRAMFILES(X86)%\World of Warcraft\_classic_\WTF\Config.wtf` | WTF    |
+| Project Ascension    | `%GAME_DIR%\Launcher\resources\ascension-live\WTF\Config.wtf`    | WTF    |
 
 **Key settings:**
 
@@ -1445,6 +1445,46 @@ Fable Anniversary uses Unreal Engine 3 which natively implements Vert- cropping 
 3. **Massive Encounter Scalability:** NCSoft's custom `sg.MassiveGameQuality` regulates player model LODs, animation tick decimation, and particle budgets during world boss and siege events. Setting to `3` maintains high fidelity while preventing draw call saturation on 8-core CPUs like the Ryzen 7 5800X3D.
 
 **Sources:** [Unreal Engine Docs — Scalability Reference](https://docs.unrealengine.com/5.0/en-US/scalability-reference-for-unreal-engine/), [PCGamingWiki — Unreal Engine 5](https://www.pcgamingwiki.com/wiki/Engine:Unreal_Engine_5)
+
+---
+
+## Tainted Grail: The Fall of Avalon
+
+**Engine:** Unity (HDRP)
+
+| Platform | Config Path                                                                                                | Format   |
+| -------- | ---------------------------------------------------------------------------------------------------------- | -------- |
+| Steam    | `%USERPROFILE%\AppData\LocalLow\Questline\Fall of Avalon\<SteamAccountID>\Saved\PlayerPrefs.data`          | JSON     |
+| Steam    | `%USERPROFILE%\AppData\LocalLow\Questline\Fall of Avalon\<SteamAccountID>\Unsynchronized\PlayerPrefs.data` | JSON     |
+| Steam    | `HKCU\Software\Questline\Fall of Avalon`                                                                   | Registry |
+| Steam    | `%STEAM_LIBRARY%\common\Tainted Grail The Fall of Avalon\Fall of Avalon_Data\boot.config`                  | Text     |
+
+> **Note:** Settings are split between `Saved\PlayerPrefs.data` (accessibility, HUD, camera, audio) and `Unsynchronized\PlayerPrefs.data` (graphics, upscaling, FOV, refresh rate). The Steam Demo installs to `Tainted Grail The Fall of Avalon Demo` while sharing the same `LocalLow\Questline\Fall of Avalon\` directory.
+
+**Key settings:**
+
+| Key / Setting                       | File                              | Effect                                       | Recommended (performance) | Recommended (quality)  |
+| ----------------------------------- | --------------------------------- | -------------------------------------------- | ------------------------- | ---------------------- |
+| `DOF`                               | `Unsynchronized/PlayerPrefs.data` | Depth of field post-processing blur          | `false`                   | `false`                |
+| `Fog` / `Fog_low` / `Fog_high`      | `Unsynchronized/PlayerPrefs.data` | Atmospheric fog quality (0 = Low, 1 = High)  | `0` / `true` / `false`    | `1` / `false` / `true` |
+| `MotionBlur`                        | `Saved/PlayerPrefs.data`          | Camera and object motion blur                | `false`                   | `false`                |
+| `ChromaticAberration`               | `Saved/PlayerPrefs.data`          | Peripheral colour fringing                   | `false`                   | `false`                |
+| `Vignette`                          | `Saved/PlayerPrefs.data`          | Screen-edge darkening vignette               | `false`                   | `false`                |
+| `Accessibility_HeadBobbing_Allowed` | `Saved/PlayerPrefs.data`          | First-person camera oscillation              | `false`                   | `false`                |
+| `Setting_ShowHealthVignette`        | `Saved/PlayerPrefs.data`          | Low-health red screen-edge vignette          | `false`                   | `false`                |
+| `Setting_CompactWidescreenUI`       | `Saved/PlayerPrefs.data`          | Native compact widescreen HUD centring       | `true`                    | `true`                 |
+| `Accessibility_MenuUIScale`         | `Saved/PlayerPrefs.data`          | HUD and menu UI scale percentage             | `90.0`                    | `100.0`                |
+| `Settings_HorizontalFOV`            | `Unsynchronized/PlayerPrefs.data` | Horizontal field of view in degrees          | `95.0`                    | `100.0`                |
+| `UpScalingType_DLSS`                | `Unsynchronized/PlayerPrefs.data` | NVIDIA DLSS Super Resolution                 | `true`                    | `true`                 |
+| `Screenmanager Fullscreen mode_*`   | Registry (`PlayerPrefs`)          | Display mode (0 = exclusive, 1 = borderless) | `0`                       | `1`                    |
+
+### Tainted Grail: The Fall of Avalon: Ultrawide (32:9) & Eye Comfort Setup
+
+1. **60+ FPS at 5120×1440:** Enable **DLSS Quality** (`UpScalingType_DLSS = true`), set **Fog** to Low (`Fog = 0`, `Fog_low = true`, `Fog_high = false`), and lower **Vegetation** (Medium/High) and **VFX Quality** (Medium) in-game. Add `-force-d3d12` to Steam Launch Options to reduce Unity HDRP CPU draw-call stutters.
+2. **Eye Comfort (`motion_comfort`):** Set `DOF = false`, `MotionBlur = false`, `ChromaticAberration = false`, `Vignette = false`, `Accessibility_HeadBobbing_Allowed = false`, and `Setting_ShowHealthVignette = false`, with `Settings_HorizontalFOV` between `95.0` and `100.0`.
+3. **21:9 / 16:9 HUD Centring:** Keep `Setting_CompactWidescreenUI = true` for native ultrawide HUD centring and lower `Accessibility_MenuUIScale` to `90.0` if bottom notifications clip. If strict 21:9 framing or title-screen bar removal is needed, use the community _Ultrawide Fixes_ BepInEx plugin (`TargetAspect = 2.333333` in `BepInEx/config/ks.tgfoa.ultrawide-fixes.cfg`).
+
+**Sources:** [PCGamingWiki — Tainted Grail: The Fall of Avalon](https://www.pcgamingwiki.com/wiki/Tainted_Grail:_The_Fall_of_Avalon), [Nexus Mods — Tainted Grail: The Fall of Avalon](https://www.nexusmods.com/taintedgrailthefallofavalon)
 
 ---
 

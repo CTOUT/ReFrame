@@ -33,7 +33,7 @@
       "config_files": [
         {
           "file": "Config.wtf",
-          "path": "D:\\Games\\Other\\Ascension\\Launcher\\resources\\ascension-live\\WTF\\Config.wtf",
+          "path": "%GAME_DIR%\\Launcher\\resources\\ascension-live\\WTF\\Config.wtf",
           "path_note": "Project Ascension launcher resource folder path. Contains custom Wrath of the Lich King 3.3.5a client executable (Ascension.exe).",
           "format": "wtf",
           "notes": "Uses 'SET key \"value\"' syntax. Controls custom client engine settings, latency tuning, and graphics parameters."
@@ -45,11 +45,11 @@
     {
       "name": "World of Warcraft: Forever",
       "config_path": "%PROGRAMFILES(X86)%\\World of Warcraft\\_forever_\\WTF\\Config.wtf",
-      "note": "World of Warcraft: Forever (wowf) runs on the modern engine build (1.60+) with D3D12, Reflex, and Modern Edit Mode. Also common at D:\\Games\\Blizzard\\World of Warcraft\\_forever_\\WTF\\Config.wtf."
+      "note": "World of Warcraft: Forever (wowf) runs on the modern engine build (1.60+) with D3D12, Reflex, and Modern Edit Mode. Install location varies if customised in Battle.net."
     },
     {
       "name": "Project Ascension (Custom WotLK 3.3.5a Client)",
-      "config_path": "D:\\Games\\Other\\Ascension\\Launcher\\resources\\ascension-live\\WTF\\Config.wtf",
+      "config_path": "%GAME_DIR%\\Launcher\\resources\\ascension-live\\WTF\\Config.wtf",
       "note": "Project Ascension runs on a heavily modified 3.3.5a Wrath of the Lich King client executable with custom memory engine hooks, HD patches, custom UI scales, camera FOV controls (camerafov), custom nameplate stacking, and modified graphics CVars."
     },
     {

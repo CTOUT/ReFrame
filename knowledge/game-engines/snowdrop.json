@@ -15,7 +15,7 @@
 
   "config_file_locations": {
     "windows": "%USERPROFILE%\\Documents\\My Games\\<GameTitle>\\",
-    "notes": "The CONFIGPATH attribute embedded in the XML file may point to a OneDrive-synced Documents folder (e.g. D:\\OneDrive\\Documents\\...) rather than the canonical local path. On OneDrive-backed installs both paths resolve to the same physical file — edit either."
+    "notes": "The CONFIGPATH attribute embedded in the XML file may point to a OneDrive-synced Documents folder (e.g. %USERPROFILE%\\OneDrive\\Documents\\...) rather than the canonical local path. On OneDrive-backed installs both paths resolve to the same physical file — edit either."
   },
 
   "known_games": [
