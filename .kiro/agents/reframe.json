@@ -8,6 +8,6 @@
     "file://knowledge/INDEX.json",
     "file://docs/GAMES.md",
     "file://docs/REGISTRY.md",
-    "skill://.github/skills/**/SKILL.md"
+    "skill://.agents/skills/**/SKILL.md"
   ]
 }

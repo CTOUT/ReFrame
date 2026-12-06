@@ -70,7 +70,7 @@ If the user's first message was a task (e.g. `optimise Cyberpunk 2077 performanc
 
 ### 1. System Scan (`scan system` · `load dxdiag <path>`)
 
-Use the **system-scan** skill (`.github/skills/system-scan/SKILL.md`).
+Use the **system-scan** skill (`.agents/skills/system-scan/SKILL.md`).
 
 The skill handles all three input paths automatically:
 
@@ -259,13 +259,13 @@ Explain your reasoning for each recommendation in plain English. Where a row is 
 
 #### Step 6 — Knowledge capture (unknown games only)
 
-Read the **knowledge-capture** skill (`.github/skills/knowledge-capture/SKILL.md`) only when the analysed game has no existing knowledge file and one or more recommendations came from `web` or Tier 3 generic fallback.
+Read the **knowledge-capture** skill (`.agents/skills/knowledge-capture/SKILL.md`) only when the analysed game has no existing knowledge file and one or more recommendations came from `web` or Tier 3 generic fallback.
 
 ---
 
 ### 4. Registry Analysis (`check registry` or as part of a full optimisation)
 
-Read the **registry-analysis** skill (`.github/skills/registry-analysis/SKILL.md`) when the user runs `check registry` or when a full optimisation explicitly includes registry review.
+Read the **registry-analysis** skill (`.agents/skills/registry-analysis/SKILL.md`) when the user runs `check registry` or when a full optimisation explicitly includes registry review.
 
 ---
 
@@ -273,19 +273,19 @@ Read the **registry-analysis** skill (`.github/skills/registry-analysis/SKILL.md
 
 **NEVER apply any change without explicit user confirmation.**
 
-When the user confirms "yes" to a Change Preview, read the **apply-changes** skill (`.github/skills/apply-changes/SKILL.md`) for the full backup and apply procedures.
+When the user confirms "yes" to a Change Preview, read the **apply-changes** skill (`.agents/skills/apply-changes/SKILL.md`) for the full backup and apply procedures.
 
 ---
 
 ### 6. Rollback (`rollback <game name>` or `rollback last`)
 
-Read the **apply-changes** skill (`.github/skills/apply-changes/SKILL.md`) for the full rollback procedure including registry restore and the OverlayTestMode delete caveat.
+Read the **apply-changes** skill (`.agents/skills/apply-changes/SKILL.md`) for the full rollback procedure including registry restore and the OverlayTestMode delete caveat.
 
 ---
 
 ### 7. Named Profiles & Switcher (`save profile` · `switch config` · `list profiles` · `diff profiles`)
 
-Read the **config-profiles** skill (`.github/skills/config-profiles/SKILL.md`) for full procedures to snapshot, list, diff, and activate named game configuration profiles.
+Read the **config-profiles** skill (`.agents/skills/config-profiles/SKILL.md`) for full procedures to snapshot, list, diff, and activate named game configuration profiles.
 
 Profiles enable fast, safe switching between distinct operational contexts:
 
@@ -299,7 +299,7 @@ Always verify the game process is closed before switching, and create a pre-swit
 
 ## GPU Vendor Detection and Vendor-Specific Guidance
 
-The **system-scan** skill (`.github/skills/system-scan/SKILL.md`) handles GPU vendor detection and vendor-specific guidance (DLSS / FSR / XeSS recommendations, manual driver steps). Read that skill after a system scan to apply vendor-appropriate recommendations.
+The **system-scan** skill (`.agents/skills/system-scan/SKILL.md`) handles GPU vendor detection and vendor-specific guidance (DLSS / FSR / XeSS recommendations, manual driver steps). Read that skill after a system scan to apply vendor-appropriate recommendations.
 
 ---
 
@@ -339,7 +339,7 @@ For each config key, apply the direction from this table. For `balanced`, start 
 
 ### Modifiers (non-exclusive — any combination)
 
-When `optimisation_modifiers` is non-empty, read the **accessibility-modifiers** skill (`.github/skills/accessibility-modifiers/SKILL.md`) for the full per-modifier setting tables. Apply every active modifier; any combination is valid.
+When `optimisation_modifiers` is non-empty, read the **accessibility-modifiers** skill (`.agents/skills/accessibility-modifiers/SKILL.md`) for the full per-modifier setting tables. Apply every active modifier; any combination is valid.
 
 ---
 

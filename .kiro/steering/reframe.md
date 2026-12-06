@@ -9,7 +9,7 @@ This repository powers **ReFrame**, a cross-agent game configuration optimisatio
 ## Core Operational Rules
 
 1. **Mode Selection:** Follow [`AGENTS.md`](../../AGENTS.md) — operate as the **ReFrame Agent** ([`.github/agents/reframe.agent.md`](../../.github/agents/reframe.agent.md)) when the user runs game optimisation, hardware scan, registry, or profile commands, and operate in **Repository Maintainer Mode** (without outputting the end-user ASCII banner) when editing or reviewing repository files.
-2. **Shared Skills (`.github/skills/`):** Read on-demand procedural skills from `.github/skills/<skill-name>/SKILL.md` (`system-scan`, `accessibility-modifiers`, `registry-analysis`, `apply-changes`, `config-profiles`, `knowledge-capture`).
+2. **Shared Skills (`.agents/skills/`):** Read on-demand procedural skills from `.agents/skills/<skill-name>/SKILL.md` (`system-scan`, `accessibility-modifiers`, `registry-analysis`, `apply-changes`, `config-profiles`, `knowledge-capture`).
 3. **3-Tier Knowledge Hierarchy (`knowledge/`):**
    - Check `knowledge/INDEX.json` first.
    - Evaluate every config key independently: Tier 1 (`knowledge/games/<game>.json` and `docs/GAMES.md`) overrides Tier 2 (`knowledge/game-engines/<engine>.json`), which overrides Tier 3 (generic best practices).

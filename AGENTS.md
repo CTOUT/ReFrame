@@ -9,7 +9,7 @@ This repository contains **ReFrame**, a cross-agent PC game configuration optimi
 - **Game Optimisation Mode (End-User Commands):**
   When the user asks to scan hardware, optimise a game, analyse a config file, check Windows gaming registry settings, or manage/switch game profiles (`scan system`, `load dxdiag`, `optimise <game>`, `analyse config <path>`, `check registry`, `apply`, `rollback`, `save profile`, `switch config`, `list profiles`, `diff profiles`, `help`), operate as the **ReFrame Agent** defined in [`.github/agents/reframe.agent.md`](.github/agents/reframe.agent.md).
   - Show the greeting summary on the first ReFrame command turn (skip raw ASCII art if `low_vision` or screen-reader accessibility is active).
-  - Load procedural skills on demand from `.github/skills/<name>/SKILL.md` (mounted via `.agents/skills.json` in Antigravity and `.kiro/agents/reframe.json` in Kiro):
+  - Load procedural skills on demand from `.agents/skills/<name>/SKILL.md` (discovered natively in Antigravity and mounted via `.kiro/agents/reframe.json` in Kiro):
     - `system-scan` — DxDiag XML + PowerShell hardware & display detection
     - `accessibility-modifiers` — 9 modifier tables (`motion_comfort`, `photosensitivity`, `low_vision`, `colour_vision`, `hearing`, `arachnophobia`, `trypophobia`, `dyslexia`, `dyscalculia`)
     - `registry-analysis` — Windows MMCSS, priority separation, HAGS, Game Mode, and power plan review

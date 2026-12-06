@@ -3,3 +3,4 @@ package-lock.json
 bin
 obj
 dist
+.trunk
