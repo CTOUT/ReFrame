@@ -113,6 +113,7 @@
     "haloing",
     "HBAO",
     "HDRP",
+    "Headbobbing",
     "Headcloth",
     "HFTS",
     "HIGHDPIAWARE",
@@ -303,6 +304,7 @@
     "XESS",
     "XRender",
     "xsolla",
+    "yfbgr",
     "YFOV"
   ]
 }

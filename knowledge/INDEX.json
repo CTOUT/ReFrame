@@ -384,6 +384,16 @@
       "updated": "2026-04-28"
     },
     {
+      "name": "The Outer Worlds: Spacer's Choice Edition",
+      "file": "games/the-outer-worlds-spacers-choice-edition.json",
+      "engine": "Unreal Engine 4",
+      "engine_version": "4.27",
+      "platforms": ["Steam", "Epic Games Store", "GOG", "Xbox Game Pass"],
+      "key_count": 23,
+      "profile_version": "1.0.0",
+      "updated": "2026-12-06"
+    },
+    {
       "name": "Tom Clancy's The Division",
       "file": "games/tom-clancys-the-division.json",
       "engine": "Snowdrop",

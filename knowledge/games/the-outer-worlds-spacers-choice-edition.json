@@ -1,0 +1,362 @@
+{
+  "game": "The Outer Worlds: Spacer's Choice Edition",
+  "engine": "Unreal Engine 4",
+  "engine_version": "4.27",
+  "profile_version": "1.0.0",
+  "updated": "2026-12-06",
+  "platforms": [
+    {
+      "store": "Steam",
+      "config_files": [
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+          "format": "ini"
+        },
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\Engine.ini",
+          "format": "ini"
+        }
+      ]
+    },
+    {
+      "store": "Epic Games Store",
+      "config_files": [
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+          "format": "ini"
+        },
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\Engine.ini",
+          "format": "ini"
+        }
+      ]
+    },
+    {
+      "store": "GOG",
+      "config_files": [
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+          "format": "ini"
+        },
+        {
+          "path": "%LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\Engine.ini",
+          "format": "ini"
+        }
+      ]
+    },
+    {
+      "store": "Xbox Game Pass",
+      "config_files": [
+        {
+          "path": "%LOCALAPPDATA%\\Packages\\PrivateDivision.TheOuterWorldsWindows10_hv3d7yfbgr2rp\\LocalCache\\Local\\Indiana\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+          "format": "ini"
+        },
+        {
+          "path": "%LOCALAPPDATA%\\Packages\\PrivateDivision.TheOuterWorldsWindows10_hv3d7yfbgr2rp\\LocalCache\\Local\\Indiana\\Saved\\Config\\WindowsNoEditor\\Engine.ini",
+          "format": "ini"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "sg.ResolutionQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Internal render resolution scale percentage (50-100) when FSR2 is disabled.",
+      "recommendations": {
+        "performance": "85.000000",
+        "balanced": "100.000000",
+        "quality": "100.000000"
+      },
+      "notes": "Keep at 100.000000 when using FSR2 upscaling so FSR2 controls internal render resolution cleanly."
+    },
+    {
+      "key": "sg.ShadowQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Shadow map resolution and cascade distance: 0=low, 1=medium, 2=high, 3=epic, 4=cinematic.",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "2",
+        "quality": "3"
+      },
+      "notes": "Value 3+ is disproportionately heavy at ultrawide (5120x1440) and 4K resolutions; 2 (High) preserves visual fidelity with much smoother frame pacing."
+    },
+    {
+      "key": "sg.TextureQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Texture streaming quality: 0=low, 1=medium, 2=high, 3=epic, 4=cinematic.",
+      "recommendations": {
+        "performance": "2",
+        "balanced": "3",
+        "quality": "3"
+      },
+      "notes": "Bandwidth-bound rather than compute-bound; 3 (Epic) runs with negligible FPS cost on 12 GB+ VRAM GPUs."
+    },
+    {
+      "key": "sg.EffectsQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Particle, lighting, and combat effects quality: 0-4.",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "2",
+        "quality": "3"
+      }
+    },
+    {
+      "key": "sg.PostProcessQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Post-processing pipeline quality including bloom, ambient occlusion, and depth of field: 0-4.",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "2",
+        "quality": "2"
+      }
+    },
+    {
+      "key": "sg.FoliageQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Foliage density and draw distance: 0-4.",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "2",
+        "quality": "2"
+      },
+      "notes": "Spacer's Choice Edition adds dense vegetation that heavily taxes GPU frame times above 2 in outdoor regions."
+    },
+    {
+      "key": "sg.ViewDistanceQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Object and LOD draw distance: 0-4.",
+      "recommendations": {
+        "performance": "2",
+        "balanced": "3",
+        "quality": "3"
+      },
+      "notes": "Higher view distance reduces distracting LOD pop-in, improving visual comfort."
+    },
+    {
+      "key": "sg.AntiAliasingQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[ScalabilityGroups]",
+      "effect": "Temporal anti-aliasing sample count and stability: 0-4.",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "2",
+        "quality": "3"
+      },
+      "notes": "Higher values reduce foliage shimmer and temporal flicker."
+    },
+    {
+      "key": "SSGIQuality",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Screen Space Global Illumination quality: 0=off, 1=low/medium, 2=high, 3=ultra.",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "1",
+        "quality": "1"
+      },
+      "notes": "Primary GPU bottleneck and stutter source in Spacer's Choice Edition. Setting 1 retains bounce lighting while keeping 60+ FPS achievable at 5120x1440."
+    },
+    {
+      "key": "bFSR2Enabled",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Enables AMD FidelityFX Super Resolution 2 temporal upscaling.",
+      "recommendations": {
+        "performance": "True",
+        "balanced": "True",
+        "quality": "True"
+      }
+    },
+    {
+      "key": "FSR2Mode",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "FSR2 quality preset: Quality, Balanced, Performance, UltraPerformance.",
+      "recommendations": {
+        "performance": "Balanced",
+        "balanced": "Quality",
+        "quality": "Quality"
+      },
+      "notes": "Quality mode avoids the ghosting and shimmer artefacts seen in Balanced/Performance modes in Spacer's Choice Edition."
+    },
+    {
+      "key": "MotionBlurScale",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Controls in-game camera and object motion blur intensity (0.000000 = off).",
+      "recommendations": {
+        "performance": "0.000000",
+        "balanced": "0.000000",
+        "quality": "0.000000"
+      },
+      "notes": "Disable (0.000000) for motion comfort and visual clarity."
+    },
+    {
+      "key": "bChromaticAberration",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Toggles RGB colour fringing at screen edges.",
+      "recommendations": {
+        "performance": "False",
+        "balanced": "False",
+        "quality": "False"
+      },
+      "notes": "Disabling reduces eye strain, especially on wide ultrawide panels."
+    },
+    {
+      "key": "bHeadbobbing",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Toggles first-person camera bobbing while walking or sprinting.",
+      "recommendations": {
+        "performance": "False",
+        "balanced": "False",
+        "quality": "False"
+      },
+      "notes": "Keep False for motion-sickness prevention."
+    },
+    {
+      "key": "bCinematicKillCam",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Toggles sudden third-person zoom/camera cuts on companion or critical kills.",
+      "recommendations": {
+        "performance": "False",
+        "balanced": "False",
+        "quality": "True"
+      },
+      "notes": "Set to False when motion_comfort is active to prevent disorienting camera jumps."
+    },
+    {
+      "key": "bOffsetReticle",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Offsets the aiming reticle vertically below screen centre when True.",
+      "recommendations": {
+        "performance": "False",
+        "balanced": "False",
+        "quality": "False"
+      },
+      "notes": "Setting False centres the crosshair, reducing vertical eye-tracking strain."
+    },
+    {
+      "key": "bUseVSync",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "Enables or disables in-game VSync.",
+      "recommendations": {
+        "performance": "False",
+        "balanced": "False",
+        "quality": "False"
+      }
+    },
+    {
+      "key": "FrameRateLimit",
+      "file": "GameUserSettings.ini",
+      "section": "[/Script/Indiana.IndianaGameUserSettings]",
+      "effect": "UE4 frame rate cap in FPS (0.000000 = unlimited).",
+      "recommendations": {
+        "performance": "match_monitor_hz",
+        "balanced": "120.000000",
+        "quality": "120.000000"
+      },
+      "notes": "Capping to a sustainable ceiling (e.g. 120.000000 on 240 Hz VRR displays) prevents wild frame-time swings in Spacer's Choice Edition."
+    },
+    {
+      "key": "r.Streaming.PoolSize",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Texture streaming memory pool size in MB.",
+      "recommendations": {
+        "performance": "2048",
+        "balanced": "4096",
+        "quality": "4096"
+      },
+      "notes": "Set to 4096 for 12 GB+ VRAM GPUs to eliminate texture pop-in and streaming hitches."
+    },
+    {
+      "key": "r.SceneColorFringeQuality",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Engine-level chromatic aberration toggle (0 = disabled).",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "0",
+        "quality": "0"
+      }
+    },
+    {
+      "key": "r.DefaultFeature.MotionBlur",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Engine-level default motion blur toggle (0 = disabled).",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "0",
+        "quality": "0"
+      }
+    },
+    {
+      "key": "r.DepthOfFieldQuality",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Engine-level depth of field blur quality (0 = disabled).",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "0",
+        "quality": "0"
+      },
+      "notes": "Disabling removes peripheral and dialogue focus blur for eye comfort."
+    },
+    {
+      "key": "r.CreateShadersOnLoad",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Pre-creates shaders during level load instead of mid-frame (1 = enabled).",
+      "recommendations": {
+        "performance": "1",
+        "balanced": "1",
+        "quality": "1"
+      }
+    }
+  ],
+  "manual_only_settings": [
+    {
+      "setting": "21:9 / 16:9 Centred HUD Safe Zone",
+      "location": "No native setting (requires community mod in Indiana\\Binaries\\Win64\\ or Nexus Mods Centred HUD)",
+      "recommendation": "Install RoseTheFlower's Ultrawide Fix or a Centred HUD Safe Zone mod if playing at 32:9 (5120x1440)",
+      "reason": "The Outer Worlds: Spacer's Choice Edition has no native HUD safe-zone or aspect-ratio constraint key in INI files; HUD elements anchor to the outer 32:9 edges without a mod."
+    }
+  ],
+  "notes": [
+    "Internal codename is 'Indiana' — config files live under %LOCALAPPDATA%\\Indiana\\Saved\\Config\\WindowsNoEditor\\.",
+    "Spacer's Choice Edition is a demanding UE4.27 remaster; SSGI and Epic foliage/shadows cause severe frame-time spikes at 5120x1440.",
+    "Native ultrawide scaling uses vert- behaviour in some weapon view models and pillarboxed dialogue/cutscenes unless patched with community ultrawide fixes."
+  ],
+  "sources": [
+    {
+      "url": "https://www.pcgamingwiki.com/wiki/The_Outer_Worlds:_Spacer%27s_Choice_Edition",
+      "type": "wiki",
+      "label": "PCGamingWiki — The Outer Worlds: Spacer's Choice Edition"
+    },
+    {
+      "url": "https://www.wsgf.org/dr/outer-worlds/en",
+      "type": "fix_db",
+      "label": "WSGF — The Outer Worlds"
+    },
+    {
+      "url": "https://docs.unrealengine.com/4.27/en-US/TestingAndOptimization/PerformanceAndProfiling/",
+      "type": "official",
+      "label": "Unreal Engine 4.27 Docs — Performance Profiling"
+    }
+  ]
+}
