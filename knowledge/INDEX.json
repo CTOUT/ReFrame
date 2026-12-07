@@ -389,7 +389,7 @@
       "engine": "Unreal Engine 4",
       "engine_version": "4.27",
       "platforms": ["Steam", "Epic Games Store", "GOG", "Xbox Game Pass"],
-      "key_count": 24,
+      "key_count": 27,
       "profile_version": "1.0.0",
       "updated": "2026-12-07"
     },

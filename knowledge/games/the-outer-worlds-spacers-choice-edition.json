@@ -339,6 +339,42 @@
         "quality": "0"
       },
       "notes": "Set to 0 (or 1 to keep film contrast) to remove edge vignette darkening and film grain for eye comfort."
+    },
+    {
+      "key": "r.ViewDistanceScale",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Multiplier for general object and terrain draw distance (default 1.0).",
+      "recommendations": {
+        "performance": "1.0",
+        "balanced": "1.5",
+        "quality": "2.0"
+      },
+      "notes": "Higher values reduce distant object pop-in; values above 2.0 increase CPU draw-call overhead."
+    },
+    {
+      "key": "r.StaticMeshLODDistanceScale",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Static mesh LOD transition multiplier (lower values keep high-poly meshes further away; default 1.0).",
+      "recommendations": {
+        "performance": "1.0",
+        "balanced": "0.7",
+        "quality": "0.5"
+      },
+      "notes": "0.5 doubles the distance before rocks, buildings, and props swap to lower-detail LODs."
+    },
+    {
+      "key": "foliage.LODDistanceScale",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Foliage and grass LOD transition distance multiplier (default 1.0).",
+      "recommendations": {
+        "performance": "1.0",
+        "balanced": "1.5",
+        "quality": "2.0"
+      },
+      "notes": "2.0 reduces close-up plant pop-in while avoiding the heavy outdoor FPS hit of values like 5.0."
     }
   ],
   "manual_only_settings": [
