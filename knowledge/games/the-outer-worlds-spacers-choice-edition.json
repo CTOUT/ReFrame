@@ -327,6 +327,18 @@
         "balanced": "1",
         "quality": "1"
       }
+    },
+    {
+      "key": "r.Tonemapper.Quality",
+      "file": "Engine.ini",
+      "section": "[SystemSettings]",
+      "effect": "Controls UE4 tonemapper post-process features: 0=no vignette/grain/contrast, 1=film contrast only, 2+=vignette, 4+=grain.",
+      "recommendations": {
+        "performance": "0",
+        "balanced": "0",
+        "quality": "0"
+      },
+      "notes": "Set to 0 (or 1 to keep film contrast) to remove edge vignette darkening and film grain for eye comfort."
     }
   ],
   "manual_only_settings": [
