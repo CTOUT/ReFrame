@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-05",
+  "updated": "2026-12-28",
   "games": [
     {
       "name": "Aion 2",
@@ -191,6 +191,16 @@
       "key_count": 8,
       "profile_version": "1.0.0",
       "updated": "2026-04-28"
+    },
+    {
+      "name": "Gravebound",
+      "file": "games/gravebound.json",
+      "engine": "Unreal Engine 5",
+      "engine_version": "5.5.4",
+      "platforms": ["Steam"],
+      "key_count": 25,
+      "profile_version": "1.0.0",
+      "updated": "2026-12-28"
     },
     {
       "name": "Immortals Fenyx Rising",
