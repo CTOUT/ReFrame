@@ -2,7 +2,7 @@
   "game": "Gravebound",
   "engine": "Unreal Engine 5",
   "engine_version": "5.5.4",
-  "profile_version": "1.0.0",
+  "profile_version": "1.1.0",
   "updated": "2026-12-28",
   "platforms": [
     {
@@ -30,7 +30,7 @@
         "balanced": "80",
         "quality": "100"
       },
-      "notes": "Gravebound runs on DirectX 11 (SM5) with UE5 TSR (r.AntiAliasingMethod=4) and does not ship with DLSS or FSR plugins. Keep in sync with ResolutionScalePercent."
+      "notes": "Gravebound defaults to DirectX 11 (SM5) with UE5 TSR (r.AntiAliasingMethod=4) and does not ship with DLSS or FSR plugins. DX12 (SM6) and Vulkan (SM6) are also supported via -dx12 or -vulkan launch options. Keep in sync with ResolutionScalePercent."
     },
     {
       "key": "ResolutionScalePercent",
@@ -320,8 +320,8 @@
     },
     {
       "key": "r.Nanite.ProjectEnabled",
-      "behaviour": "Project explicitly disables Nanite (0) and runs DirectX 11 (SM5) by default with software Lumen.",
-      "action": "Do not recommend DX12-only Nanite or hardware ray tracing settings; tune software Lumen and TSR instead."
+      "behaviour": "Project explicitly disables Nanite (0) and hardware ray tracing (r.Lumen.HardwareRayTracing=false) even when launched with -dx12.",
+      "action": "Do not recommend Nanite or hardware ray tracing settings; tune software Lumen and TSR instead."
     }
   ],
   "manual_only_settings": [
@@ -341,7 +341,8 @@
   "notes": [
     "Internal Unreal Engine project folder is ShooterExtractor (%LOCALAPPDATA%\\ShooterExtractor\\Saved\\Config\\Windows\\), not Gravebound.",
     "Built on Unreal Engine 5.5.4 with Epic's LyraGame settings architecture ([/Script/LyraGame.LyraSettingsLocal]).",
-    "Runs DirectX 11 (SM5) by default with UE5 TSR upscaling; no native DLSS, FSR, or XeSS plugins are bundled.",
+    "Defaults to DirectX 11 (SM5), but ships cooked PCD3D_SM6 and VULKAN_SM6 shader archives — pass -dx12 or -vulkan in Steam Launch Options to switch RHI (expect brief shader compilation stutter on first DX12 run).",
+    "Uses UE5 TSR upscaling; no native DLSS, FSR, or XeSS plugins are bundled.",
     "UE5/Lyra does not expose a native horizontal-only 21:9 or 16:9 HUD clamp in INI files; SafeZoneScale provides uniform inset only."
   ],
   "sources": [
