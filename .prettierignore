@@ -4,3 +4,10 @@ bin
 obj
 dist
 .trunk
+build
+output
+.terraform
+*.tf
+*.tfvars
+*.hcl
+.handoff_pending
